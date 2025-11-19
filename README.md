@@ -83,3 +83,27 @@ rs-enumarate-devices # Show connect realsense devices and respective settings
 
 lsusb # In case the above don't work test this to see if the device is being detected by the system
 ```
+
+### Step 3: Install OpenVINS
+
+In case of any questions refer directly to https://docs.openvins.com/gs-installing.html
+
+- Clone Repo and Build:
+```sh
+mkdir -p ~/workspace/catkin_ws_ov/src/
+cd ~/workspace/catkin_ws_ov/src/
+git clone https://github.com/rpng/open_vins/
+cd ..
+colcon build --parallel-workers 1 --event-handlers console_cohesion+ --packages-select ov_core ov_init ov_msckf ov_eval
+```
+
+`--parallel-workers 1` is optional but highly reccomended as we have experienced multiple instances where the build ran out of memory
+I encountered some issues with OpenCV and building from source was the solution
+
+If you encounter a error similar to this `c++: fatal error: Killed signal terminated program cc1plus` it is likely a memory issue and you can try to set up a swapfile:
+```sh
+sudo fallocate -l 8G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
