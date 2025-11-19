@@ -107,3 +107,10 @@ sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
+
+### Step 4: Build Realsense-ros packages:
+
+Reference Link: https://github.com/IntelRealSense/realsense-ros/blob/ros2-master/README.md#installation-on-ubuntu
+
+
+
